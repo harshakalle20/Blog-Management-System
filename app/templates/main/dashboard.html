@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}My writing — The Margin{% endblock %}
+{% block content %}
+<header class="dashboard-header">
+  <div>
+    <p class="eyebrow"><span class="eyebrow-rule"></span> Your corner of the journal</p>
+    <h1>My writing<span class="accent-period">.</span></h1>
+    <p>Every story you’ve put into the world, all in one place.</p>
+  </div>
+  <a href="{{ url_for('articles.create') }}" class="button-ink">Write a story <span aria-hidden="true">↗</span></a>
+</header>
+
+<div class="dashboard-count"><span>{{ articles|length }}</span> {{ 'story' if articles|length == 1 else 'stories' }} published</div>
+
+{% if articles %}
+  <section class="dashboard-stories" aria-label="Your published stories">
+    {% for a in articles %}
+      <article class="dashboard-story">
+        <div class="dashboard-story-copy">
+          <div class="archive-byline">Published {{ a.created_at.strftime('%d %B %Y') }}</div>
+          <h2><a href="{{ url_for('articles.detail', id=a.id) }}">{{ a.title }}</a></h2>
+          <p>{{ a.content[:180] }}{% if a.content|length > 180 %}…{% endif %}</p>
+        </div>
+        <div class="dashboard-story-actions">
+          <a href="{{ url_for('articles.detail', id=a.id) }}" class="quiet-link">View <span aria-hidden="true">↗</span></a>
+          <a href="{{ url_for('articles.edit', id=a.id) }}" class="button-outline">Edit</a>
+          <form action="{{ url_for('articles.delete', id=a.id) }}" method="POST" onsubmit="return confirm('Delete this article?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="button-text-danger">Delete</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="dashboard-empty">
+    <span class="empty-mark" aria-hidden="true">✎</span>
+    <h2>Your first story starts here.</h2>
+    <p>Write something you’ve been thinking about and give it a home in the journal.</p>
+    <a href="{{ url_for('articles.create') }}" class="button-ink">Write your first story <span aria-hidden="true">↗</span></a>
+  </section>
+{% endif %}
+{% endblock %}

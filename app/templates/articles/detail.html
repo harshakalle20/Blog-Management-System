@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — The Margin{% endblock %}
+{% block content %}
+<div class="reading-topline">
+  <a class="quiet-link" href="{{ url_for('articles.list_articles') }}">← Back to the archive</a>
+  {% if current_user.is_authenticated and current_user.id == article.author_id %}
+    <a class="quiet-link" href="{{ url_for('main.dashboard') }}">Your writing</a>
+  {% endif %}
+</div>
+<article class="reading-page">
+  <header class="reading-header">
+    <p class="eyebrow"><span class="eyebrow-rule"></span> From The Margin</p>
+    <h1>{{ article.title }}</h1>
+    <div class="reading-byline">
+      <span class="author-initial" aria-hidden="true">{{ article.author.username[0]|upper }}</span>
+      <span>By <strong>{{ article.author.username }}</strong><br><time datetime="{{ article.created_at.isoformat() }}">{{ article.created_at.strftime('%d %B %Y · %H:%M') }}</time></span>
+    </div>
+  </header>
+  <div class="reading-divider"><span></span> ✳ <span></span></div>
+  <div class="reading-content">{{ article.content }}</div>
+</article>
+
+{% if current_user.is_authenticated and current_user.id == article.author_id %}
+  <div class="reading-actions">
+    <a href="{{ url_for('articles.edit', id=article.id) }}" class="button-outline">Edit story</a>
+    <form action="{{ url_for('articles.delete', id=article.id) }}" method="POST" class="d-inline"
+          onsubmit="return confirm('Delete this article?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button-text-danger" type="submit">Delete story</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

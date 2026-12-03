@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit story — The Margin{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="quiet-link form-back-link" href="{{ url_for('articles.detail', id=article.id) }}">← Back to story</a>
+  <header class="form-page-header">
+    <p class="eyebrow"><span class="eyebrow-rule"></span> A second look</p>
+    <h1>Edit your story<span class="accent-period">.</span></h1>
+    <p>Make the words feel exactly right.</p>
+  </header>
+  <form method="POST" novalidate class="editor-form">
+    {{ form.hidden_tag() }}
+    <div class="mb-4">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class="form-control editor-title", placeholder="Give your story a title", autocomplete="off") }}
+      {% for e in form.title.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-4">
+      {{ form.content.label(class="form-label") }}
+      {{ form.content(class="form-control editor-content", rows=14, placeholder="Begin anywhere…") }}
+      {% for e in form.content.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="editor-footer">
+      <span>Your updates will appear in the public journal.</span>
+      <div class="editor-buttons">
+        <a href="{{ url_for('articles.detail', id=article.id) }}" class="button-outline">Cancel</a>
+        <button type="submit" class="button-ink">Save changes <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </form>
+</section>
+{% endblock %}

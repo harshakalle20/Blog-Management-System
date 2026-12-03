@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg site-nav">
+  <div class="container nav-inner">
+    <a class="navbar-brand brand-lockup" href="{{ url_for('main.index') }}" aria-label="The Margin home">
+      <span class="brand-name">The Margin</span>
+      <span class="brand-note">A journal for curious minds</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-navigation" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="site-navigation">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link{% if request.endpoint == 'main.index' %} active{% endif %}" href="{{ url_for('main.index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link{% if request.endpoint == 'articles.list_articles' %} active{% endif %}" href="{{ url_for('articles.list_articles') }}">Archive</a></li>
+        {% if current_user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link{% if request.endpoint == 'main.dashboard' %} active{% endif %}" href="{{ url_for('main.dashboard') }}">My writing</a></li>
+          <li class="nav-item nav-action"><a class="nav-link" href="{{ url_for('articles.create') }}">Write a story <span aria-hidden="true">↗</span></a></li>
+          <li class="nav-item"><a class="nav-link account-link" href="{{ url_for('auth.logout') }}">Sign out <span class="account-name">{{ current_user.username }}</span></a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link{% if request.endpoint == 'auth.login' %} active{% endif %}" href="{{ url_for('auth.login') }}">Log in</a></li>
+          <li class="nav-item nav-action"><a class="nav-link" href="{{ url_for('auth.register') }}">Join the journal <span aria-hidden="true">↗</span></a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

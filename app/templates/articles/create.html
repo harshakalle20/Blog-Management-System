@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Write a story — The Margin{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="quiet-link form-back-link" href="{{ url_for('main.dashboard') }}">← Back to your writing</a>
+  <header class="form-page-header">
+    <p class="eyebrow"><span class="eyebrow-rule"></span> Your voice belongs here</p>
+    <h1>Start a new story<span class="accent-period">.</span></h1>
+    <p>Take your time. The best things begin with a thought.</p>
+  </header>
+  <form method="POST" novalidate class="editor-form">
+    {{ form.hidden_tag() }}
+    <div class="mb-4">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class="form-control editor-title", placeholder="Give your story a title", autocomplete="off") }}
+      {% for e in form.title.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-4">
+      {{ form.content.label(class="form-label") }}
+      {{ form.content(class="form-control editor-content", rows=14, placeholder="Begin anywhere…") }}
+      {% for e in form.content.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="editor-footer">
+      <span>Your story will be visible in the public journal.</span>
+      {{ form.submit(class="button-ink", value="Publish story") }}
+    </div>
+  </form>
+</section>
+{% endblock %}
